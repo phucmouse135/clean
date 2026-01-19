@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Kho Sách</h2>
+    <div>
+        <a href="{% url 'add_book' %}" class="btn btn-success">
+            <i class="fas fa-plus"></i> Nhập Sách Mới
+        </a>
+        <span class="badge bg-secondary ms-2 p-2">Tổng: {{ books.count }}</span>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for book in books %}
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm card-book position-relative">
+            
+            <div class="position-absolute top-0 end-0 m-2 btn-group">
+                <a href="{% url 'edit_book' book.id %}" class="btn btn-sm btn-light text-primary shadow-sm" title="Sửa">
+                    <i class="fas fa-pen"></i>
+                </a>
+                <a href="{% url 'delete_book' book.id %}" class="btn btn-sm btn-light text-danger shadow-sm" 
+                   title="Xóa" onclick="return confirm('Bạn có chắc chắn muốn xóa sách: {{ book.title }}?');">
+                    <i class="fas fa-trash"></i>
+                </a>
+            </div>
+
+            <div class="bg-light text-secondary d-flex align-items-center justify-content-center" style="height: 180px;">
+                <i class="fas fa-book fa-4x"></i>
+            </div>
+            
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title text-truncate" title="{{ book.title }}">{{ book.title }}</h5>
+                <p class="text-muted mb-1 small"><i class="fas fa-user me-1"></i>{{ book.author }}</p>
+                
+                <div class="mt-auto">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="text-danger mb-0">${{ book.price }}</h5>
+                        <small class="text-muted">Kho: {{ book.stock }}</small>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'add_to_cart' book.id %}" class="btn btn-primary">
+                            <i class="fas fa-cart-plus"></i> Thêm giỏ
+                        </a>
+                        <a href="{% url 'book_details' book.id %}" class="btn btn-outline-secondary btn-sm">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <p class="text-muted fs-5">Hiện chưa có sách nào.</p>
+        <a href="{% url 'add_book' %}" class="btn btn-success mt-3">Thêm sách ngay</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

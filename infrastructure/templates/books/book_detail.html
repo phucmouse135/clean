@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'home' %}">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'book_list' %}">Sách</a></li>
+        <li class="breadcrumb-item active">{{ book.title }}</li>
+    </ol>
+</nav>
+
+<div class="card shadow border-0 mb-5">
+    <div class="row g-0">
+        <div class="col-md-4 bg-light d-flex align-items-center justify-content-center text-secondary">
+            <i class="fas fa-book-open fa-8x"></i>
+        </div>
+        <div class="col-md-8">
+            <div class="card-body p-5">
+                <div class="d-flex justify-content-between">
+                    <h1 class="card-title fw-bold text-primary">{{ book.title }}</h1>
+                    
+                    <div class="btn-group h-50">
+                        <a href="{% url 'edit_book' book.id %}" class="btn btn-outline-warning text-dark">
+                            <i class="fas fa-edit"></i> Sửa
+                        </a>
+                        <a href="{% url 'delete_book' book.id %}" class="btn btn-outline-danger" 
+                           onclick="return confirm('Cảnh báo: Hành động này không thể hoàn tác!\nXóa sách: {{ book.title }}?');">
+                            <i class="fas fa-trash-alt"></i> Xóa
+                        </a>
+                    </div>
+                </div>
+
+                <h5 class="text-muted mb-4">Tác giả: <span class="text-dark">{{ book.author }}</span></h5>
+                
+                <div class="mb-4">
+                    <span class="display-6 text-danger fw-bold me-3">${{ book.price }}</span>
+                    <span class="badge bg-info text-dark">Tồn kho: {{ book.stock }}</span>
+                </div>
+
+                <p class="card-text text-secondary mb-5">
+                    Mô tả đang cập nhật...
+                </p>
+
+                <div class="d-flex gap-2">
+                    <a href="{% url 'add_to_cart' book.id %}" class="btn btn-primary btn-lg px-4">
+                        <i class="fas fa-cart-plus me-2"></i> Mua ngay
+                    </a>
+                    <a href="{% url 'book_list' %}" class="btn btn-outline-secondary btn-lg">
+                        Quay lại
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

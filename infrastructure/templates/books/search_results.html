@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h3>Kết quả tìm kiếm cho: <span class="text-primary">"{{ query }}"</span></h3>
+    <p class="text-muted">Tìm thấy {{ books|length }} kết quả phù hợp.</p>
+</div>
+
+{% if books %}
+<div class="row g-4">
+    {% for book in books %}
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm border-warning">
+            <div class="card-body">
+                <h5 class="card-title text-truncate">{{ book.title }}</h5>
+                <p class="small text-muted">{{ book.author }}</p>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <span class="fw-bold text-danger">${{ book.price }}</span>
+                    <a href="{% url 'book_details' book.id %}" class="btn btn-sm btn-outline-warning text-dark">Xem</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning text-center" role="alert">
+    <i class="fas fa-search-minus fa-2x mb-3"></i><br>
+    Không tìm thấy sách nào phù hợp với từ khóa của bạn. <a href="{% url 'book_list' %}">Xem tất cả sách</a>
+</div>
+{% endif %}
+{% endblock %}

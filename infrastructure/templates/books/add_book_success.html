@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card border-success shadow">
+            <div class="card-body p-5">
+                <div class="mb-4 text-success">
+                    <i class="fas fa-check-circle fa-5x"></i>
+                </div>
+                <h2 class="card-title text-success">Thêm thành công!</h2>
+                <p class="card-text fs-5 mt-3">
+                    Cuốn sách <strong>"{{ book.title }}"</strong> đã được thêm vào kho dữ liệu.
+                </p>
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="{% url 'add_book' %}" class="btn btn-outline-success">
+                        <i class="fas fa-plus me-1"></i> Thêm cuốn khác
+                    </a>
+                    <a href="{% url 'book_list' %}" class="btn btn-primary">
+                        <i class="fas fa-list me-1"></i> Về danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="alert alert-success shadow-sm mt-5 text-center" role="alert">
+    <h4 class="alert-heading"><i class="fas fa-check me-2"></i>Cập nhật hoàn tất!</h4>
+    <p>Thông tin cuốn sách <strong>"{{ book.title }}"</strong> đã được thay đổi thành công.</p>
+    <hr>
+    <a href="{% url 'book_list' %}" class="btn btn-success">Quay lại danh sách</a>
+</div>
+{% endblock %}

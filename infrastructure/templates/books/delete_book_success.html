@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card border-danger text-center shadow">
+            <div class="card-body py-5">
+                <div class="text-danger mb-3">
+                    <i class="fas fa-trash-alt fa-4x"></i>
+                </div>
+                <h3 class="card-title text-danger">Đã xóa sách</h3>
+                <p class="card-text">Cuốn sách có ID <strong>{{ book_id }}</strong> đã bị xóa vĩnh viễn khỏi hệ thống.</p>
+                <div class="mt-4">
+                    <a href="{% url 'book_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Về danh sách
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
